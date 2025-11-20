@@ -1,0 +1,17 @@
+name: Simple Push
+
+on: push
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: |
+          git config user.name "actions"
+          git config user.email "actions@github.com"
+          echo "update" >> update.txt
+          git add .
+          git commit -m "auto update" || true
+          git push
